@@ -10,6 +10,9 @@ redirect-and-callback flow that maps to "create payment → callback") and the l
 (`/v3/payment_requests`). The **legacy Invoice / Payment Link** (`/v2/invoices`) still works and the official WHMCS plugin
 and SDKs still use it. Its successor is Sessions (MIGS). AI-SKILL L110-112 says: "APIs not documented here are
 legacy. Do not use for new integrations."
+As of 1 Dec 2026 the skill also routes legacy integrations (per-channel e-wallet/QR/VA/card APIs, Payment API v2,
+`/v2/invoices`, Subscriptions v1, xendit.js, XenPlatform account creation) to a new `references/migration.md` guide;
+auth, `x-callback-token` and the error shape it describes are unchanged.
 
 ## Source keys
 

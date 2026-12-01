@@ -223,9 +223,9 @@
   },
   "hitpay/openapi": {
     "url": "https://docs.hitpayapp.com/openapi.json",
-    "sha256": "e90512d05c9e7db02837a162000c70faba9cd94cfe742c3fadc45c7e77dc011a",
-    "chars": 382586,
-    "since": "2026-11-19"
+    "sha256": "828dfff8aeca81d6417de97974f98d4ce8de0cd7bfda45daf38bcf97b77d5408",
+    "chars": 394330,
+    "since": "2026-12-01"
   },
   "hitpay/php-sdk-client": {
     "url": "https://raw.githubusercontent.com/hit-pay/php-sdk/HEAD/src/Client.php",
@@ -427,8 +427,8 @@
   },
   "xendit/xendit-ai-skill": {
     "url": "https://raw.githubusercontent.com/xendit/xendit-ai/HEAD/skills/xendit-integrate/SKILL.md",
-    "sha256": "6158785d9214f249f001d75c45277f5cbd23d2824749d90f66d587eaaf472c72",
-    "chars": 7095,
-    "since": "2026-10-23"
+    "sha256": "ec05be58f4db8b630c7d1a9abff2c3e1bda2a7a746bd58694fbd3f719d240537",
+    "chars": 7613,
+    "since": "2026-12-01"
   }
 }
