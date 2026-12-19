@@ -277,21 +277,21 @@
   },
   "paddle/sandbox": {
     "url": "https://developer.paddle.com/sdks/sandbox.md",
-    "sha256": "e3e8450cfc7071d4cc711b53c9b1cd52aaf5c4cd06a475f1faad71d27c983284",
-    "chars": 7148,
-    "since": "2026-11-07"
+    "sha256": "c940af3b673174a16645c1de97f7e14b302b310c33be1f283e259c30bab17feb",
+    "chars": 7541,
+    "since": "2026-12-19"
   },
   "paddle/transaction-create": {
     "url": "https://developer.paddle.com/api-reference/transactions/create-transaction.md",
-    "sha256": "c7cd80361aafd51617272e2ada89fe95cc6b2ad65b865bec69fb936327186a38",
-    "chars": 152223,
-    "since": "2026-11-11"
+    "sha256": "61a68d0c88c678f6c0b80754c5aca67824641bf0b38bf5993dadae605b0c7a98",
+    "chars": 160037,
+    "since": "2026-12-19"
   },
   "paddle/transaction-get": {
     "url": "https://developer.paddle.com/api-reference/transactions/get-transaction.md",
-    "sha256": "7e10e2c1cd124886c69b3c0fbc3999eed10b69b6ade6abce29c9b85489f19ff1",
-    "chars": 100771,
-    "since": "2026-11-11"
+    "sha256": "96e0d4f6c0e9346b5007eeb43c5cf483b4f4c9ba3073f4aa03f57eeea7e3902b",
+    "chars": 103297,
+    "since": "2026-12-19"
   },
   "paddle/webhook-signature": {
     "url": "https://developer.paddle.com/webhooks/about/signature-verification.md",
@@ -379,15 +379,15 @@
   },
   "stripe/checkout-create": {
     "url": "https://docs.stripe.com/api/checkout/sessions/create.md",
-    "sha256": "3dfcd328a0f50adb5303998dcf8fc17c1b0aab2a01ba644837d1c9957a3d6cbe",
-    "chars": 22085,
-    "since": "2026-11-21"
+    "sha256": "45909fa2fa1abb4f0147cdc02250c8c471d7953876650e0ae364381a4c16cd0e",
+    "chars": 22202,
+    "since": "2026-12-19"
   },
   "stripe/checkout-object": {
     "url": "https://docs.stripe.com/api/checkout/sessions/object.md",
-    "sha256": "eebdc2623e6d43aec5395387aa913773b54ed20216c46685ff94fa04e31f2b9e",
-    "chars": 19249,
-    "since": "2026-11-07"
+    "sha256": "b62201e6bb01d6d3005dba5ce38662d099592bf6e6e1dd1c32cbb4f12ed187ab",
+    "chars": 19374,
+    "since": "2026-12-19"
   },
   "stripe/fpx": {
     "url": "https://docs.stripe.com/payments/fpx/accept-a-payment.md?payment-ui=checkout",
@@ -397,9 +397,9 @@
   },
   "stripe/webhook-signature": {
     "url": "https://docs.stripe.com/webhooks/signature.md",
-    "sha256": "2442ad55df3519903830e2c27f7e5074541745e3d1034e9f9e74362f42be45be",
-    "chars": 28722,
-    "since": "2026-11-21"
+    "sha256": "386325131d5ef5052ffbf7dabc78da07c1fa2d73707cc9bc7427a96a22898928",
+    "chars": 28752,
+    "since": "2026-12-19"
   },
   "toyyibpay/api-reference": {
     "url": "https://toyyibpay.com/apireference/",
