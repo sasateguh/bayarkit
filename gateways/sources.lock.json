@@ -25,9 +25,9 @@
   },
   "adyen/checkout-openapi-v72": {
     "url": "https://raw.githubusercontent.com/Adyen/adyen-openapi/HEAD/json/CheckoutService-v72.json",
-    "sha256": "67349d3ee08bbe370a4fa1a596d04c0d1f1b1aec140fd9659bebf1f047a63495",
-    "chars": 734710,
-    "since": "2026-11-26"
+    "sha256": "cb5a7818cab199db94a7d5e83b1fc162fd97574e188e8240720bee41d013bf9c",
+    "chars": 758082,
+    "since": "2026-12-20"
   },
   "adyen/hosted-checkout-md": {
     "url": "https://docs.adyen.com/standard/integration/hosted-checkout.md",
@@ -55,21 +55,21 @@
   },
   "airwallex/fpx-md": {
     "url": "https://www.airwallex.com/docs/payments/payment-methods/apac/fpx.md",
-    "sha256": "c585148f4ae264e8168962e88a1329513f75ed833328b86b92057d3af6e0375e",
-    "chars": 3605,
-    "since": "2026-11-07"
+    "sha256": "d27b09ed2813c684b4d980cd3ffd787f64b9224af3170a50b2b1aef1d703c4ff",
+    "chars": 3684,
+    "since": "2026-12-20"
   },
   "airwallex/openapi": {
     "url": "https://raw.githubusercontent.com/airwallex/airwallex-openapi/HEAD/openapi/client-api/latest/airwallex-openapi-latest.json",
-    "sha256": "1de45e5ce30fc3d93c98d30d0585a004b2ece36400a61a29170cb81f74d41383",
-    "chars": 4090802,
-    "since": "2026-12-01"
+    "sha256": "0d5e5de7e970807522579ad378aacfee96effb1d285c525e29a5f42af83a9ece",
+    "chars": 4120043,
+    "since": "2026-12-20"
   },
   "airwallex/webhooks-md": {
     "url": "https://www.airwallex.com/docs/developer-tools/webhooks/listen-for-webhook-events.md",
-    "sha256": "a9d206cf6374cb4830b86a9f64f553593f895358bb970e042090d272da27612f",
-    "chars": 10599,
-    "since": "2026-11-26"
+    "sha256": "fa5d76b25f27ac1f9357b62228016d28c8030f6326928568110d24f7a1dc2faf",
+    "chars": 10698,
+    "since": "2026-12-20"
   },
   "bayarcash/api-docs": {
     "url": "https://api-reference.bayarcash.com/llms-full.txt",

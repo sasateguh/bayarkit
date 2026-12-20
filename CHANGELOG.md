@@ -42,6 +42,12 @@ All notable changes to this project are documented here. The format follows
   refusing a notification without a valid `Signature`; a test now pins that. The CHIP spec notes the new CHIP Send
   request signing (outside the Collect adapter) and the Billplz spec notes the Payment Order approval rule (payouts
   only).
+- Airwallex and Adyen (spec and skill only, no adapter): the Airwallex OpenAPI now gives a payload schema for three
+  webhook events (`payment_intent.succeeded`, `payment_intent.requires_capture`, `payment_attempt.authorized`); the
+  spec said none had one. Scope counts and the FPX settlement note are refreshed; the PaymentIntent / Payment Link flow,
+  scopes, login, hosts and signing are unchanged. The Adyen OpenAPI now documents a 422 validation error on
+  `/sessions` (so a 422 alone is not an idempotency duplicate) and lists the request fields Hosted Checkout ignores;
+  none of them is in the spec's request.
 - Release workflow: npm is pinned to 11.21.2 (was `npm@11`, whose 11.21 dropped the testing `bin` in 0.3.2).
 
 ## [0.3.3] - 2026-11-12
