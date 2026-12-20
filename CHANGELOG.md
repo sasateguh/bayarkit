@@ -37,6 +37,11 @@ All notable changes to this project are documented here. The format follows
   Node SDK now compares signatures in constant time and refuses an empty webhook secret, and the Orders API now gives
   the minimum as "at least" 100 sen and lists 401 for failed authentication. `@bayarkit/curlec` already did all of
   this, so three documented contradictions are closed or narrowed.
+- senangPay (spec and adapter notes only, no behaviour change): DOKU's Global sample notification page now lists no
+  OpenAPI `security` schemes, while its header text still says DOKU signs webhook calls. `@bayarkit/senangpay` keeps
+  refusing a notification without a valid `Signature`; a test now pins that. The CHIP spec notes the new CHIP Send
+  request signing (outside the Collect adapter) and the Billplz spec notes the Payment Order approval rule (payouts
+  only).
 - Release workflow: npm is pinned to 11.21.2 (was `npm@11`, whose 11.21 dropped the testing `bin` in 0.3.2).
 
 ## [0.3.3] - 2026-11-12

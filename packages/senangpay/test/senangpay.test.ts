@@ -227,6 +227,15 @@ describe('senangpay: notifications (Global signature over the raw body)', () => 
     expect(gw.verifyCallback(cb)).toBeNull()
   })
 
+  it('refuses a notification without a Signature header, or with an empty one (an empty OpenAPI security list on the sample page does not loosen this)', () => {
+    const cb = fake.callbackFor(id)
+    const { signature: _dropped, ...unsigned } = cb.headers
+    expect(gw.verifyCallback({ ...cb, headers: unsigned })).toBeNull()
+    expect(gw.verifyCallback({ ...cb, headers: { ...cb.headers, signature: '' } })).toBeNull()
+    expect(gw.verifyCallback({ ...cb, headers: { ...cb.headers, signature: 'HMACSHA256=' } })).toBeNull()
+    expect(gw.verifyCallback(cb)).not.toBeNull()
+  })
+
   it('refuses a timestamp carrying a newline (it would shift the signed lines)', () => {
     const cb = fake.callbackFor(id)
     const bad = { ...cb, headers: { ...cb.headers, 'request-timestamp': `${ts(cb)}\n/x` } }

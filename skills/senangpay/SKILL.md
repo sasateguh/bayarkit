@@ -46,7 +46,7 @@ The full contract with a source for every fact: `gateways/senangpay/spec.md` in 
 ## Official sources
 
 - [DOKU Malaysia API Reference - Generating Signature (senangPay-DOKU)](https://doku-developers.apidog.io/generating-signature-2466482m0.md) (fingerprint `55680a39ef66`, unchanged since 2026-10-23)
-- [DOKU Malaysia API Reference - Sample Notification - Global (OpenAPI)](https://doku-developers.apidog.io/sample-notification-global-44767704e0.md) (fingerprint `5155970d3c19`, unchanged since 2026-11-07)
+- [DOKU Malaysia API Reference - Sample Notification - Global (OpenAPI)](https://doku-developers.apidog.io/sample-notification-global-44767704e0.md) (fingerprint `07c16601e836`, unchanged since 2026-12-20)
 - [senangPay - Frequently Asked Questions about senangPay-DOKU Migration](https://senangpay.com/doku-migration-faq/) (fingerprint `1d41bb007669`, unchanged since 2026-11-11)
 - [senangPay API catalog (legacy) - Generate Secure Hash](https://raw.githubusercontent.com/senangpay/api_catalog/HEAD/integration-api/manual-integration-api-open-api/generate-secure-hash.md) (fingerprint `324fc9a777b1`, unchanged since 2026-11-07)
 

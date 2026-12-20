@@ -38,7 +38,10 @@
  * - the Retrieve endpoints do not list a `Signature` header, but the official samples show how to sign a GET (no digest
  *   line), so GETs are signed too; Create Checkout marks it "Conditional" and it is always sent;
  * - response signatures are NOT verified: the docs disagree on their string (3 lines without the path vs 4 lines with
- *   it, C3) and responses arrive over TLS from the host you called. Notifications ARE verified;
+ *   it, C3) and responses arrive over TLS from the host you called. Notifications ARE verified, and a missing or empty
+ *   `Signature` is refused: since Dec 2026 the Global sample notification page's OpenAPI `security` list is empty (it
+ *   used to name the Signature, Client-Id and Basic schemes), but its own header text still says DOKU sends
+ *   `Signature` on webhook calls, so the adapter keeps requiring it;
  * - card payments: DOKU documents a separate "Cards" notification (other body, `Request-Id` header, labelled signature
  *   string `Client-Id:…\nRequest-Id:…`, with its own contradictions C4) set in Back Office → Settings → Credit Card.
  *   This adapter does not accept that scheme: such a notification fails verification (`null`). Whether a card payment
