@@ -13,9 +13,9 @@
   },
   "2c2p/payment-token-params": {
     "url": "https://developer.2c2p.com/docs/api-payment-token-request-parameter.md",
-    "sha256": "559b426078fc43b334bd2547dfe1c6a84cdffc64add0e696b9699b8ce4cc8697",
-    "chars": 78766,
-    "since": "2026-11-07"
+    "sha256": "f89e7dfea34a30dce705e553b8d856caed47b77f629040a4add2b305a25475a2",
+    "chars": 79600,
+    "since": "2026-12-20"
   },
   "2c2p/sandbox-setup": {
     "url": "https://developer.2c2p.com/docs/sandbox-setup.md",
@@ -115,27 +115,27 @@
   },
   "curlec/checkout-integration-steps": {
     "url": "https://curlec.com/docs/payments/payment-gateway/web-integration/standard/integration-steps.md",
-    "sha256": "7d9139354099397181b749ebce68fc94ca0f516e6f0531dc4777d5202c753ef6",
-    "chars": 36234,
-    "since": "2026-11-07"
+    "sha256": "9a73f37d27457e72d3f50a08d300fa5b730bf001baff1e992f6996a454d8ce73",
+    "chars": 36450,
+    "since": "2026-12-20"
   },
   "curlec/node-sdk-utils": {
     "url": "https://raw.githubusercontent.com/razorpay/razorpay-node/HEAD/lib/utils/razorpay-utils.js",
-    "sha256": "dbd6123646fbb9bde46edc5e08efbdd8861785fe96f2934905c26b2428803efd",
-    "chars": 4111,
-    "since": "2026-10-23"
+    "sha256": "0a4d2e1eac4090eb1be691d03031811bb28716c8a94cf98595ee8297715bf738",
+    "chars": 5284,
+    "since": "2026-12-20"
   },
   "curlec/orders-create": {
     "url": "https://curlec.com/docs/api/orders/create.md",
-    "sha256": "c066870770ad0cc76f122e3bece2cd7d4ef13a9001f74107602beffd185a1e17",
-    "chars": 12223,
-    "since": "2026-11-07"
+    "sha256": "b32055008fa9b58d5db85859a7714b1307798bef559c86d2a4aee7d50bdb70c1",
+    "chars": 12585,
+    "since": "2026-12-20"
   },
   "curlec/webhooks-validate": {
     "url": "https://curlec.com/docs/webhooks/validate-test.md",
-    "sha256": "97dc1d3f5e5646a3dbf6768bd1c8a8b30841a45e3df9e5e2ffe01246a57eb186",
-    "chars": 7200,
-    "since": "2026-11-07"
+    "sha256": "9ad673d8b959fd1ca831bd3f9613f82fbaf229105ffccf74f8119e4efb1a7c7b",
+    "chars": 7724,
+    "since": "2026-12-20"
   },
   "eghl/eghl-hash-lib": {
     "url": "https://bitbucket.org/eghl/eghl_hash/raw/HEAD/eGHL_HASH.php",

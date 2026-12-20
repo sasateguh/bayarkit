@@ -17,19 +17,20 @@
  *   pending). For a link it fetches the link, then the order the link carries; a link with no order yet is unpaid.
  * - Three callbacks verify, each with its own key:
  *   - webhook: `X-Razorpay-Signature` = hex HMAC-SHA256(**webhook secret**, the RAW body) [WV]. The official Node
- *     sample signs `JSON.stringify(parsedBody)` (WV L134): that is wrong whenever the bytes differ, and is refused;
+ *     sample used to sign `JSON.stringify(parsedBody)` (WV L134, fixed in the docs by Dec 2026): that is wrong whenever
+ *     the bytes differ, and is refused;
  *   - Payment Link redirect (GET query): HMAC-SHA256(**API key secret**,
  *     `payment_link_id|reference_id|status|razorpay_payment_id`) [PLA];
  *   - Standard Checkout callback (POST): HMAC-SHA256(**API key secret**, `order_id|razorpay_payment_id`) [CK].
- *   All compare in constant time (the Node SDK's plain `===` does not, contradiction 9). A verified callback is still
- *   only a claim: `confirmPayment` asks the API again.
+ *   All compare in constant time (as the Node SDK now does too, contradiction 9), and a missing secret refuses. A
+ *   verified callback is still only a claim: `confirmPayment` asks the API again.
  * - `input.callbackUrl` is not sent: Payment Links have no per-link webhook URL. Add the webhook in the Dashboard with
  *   a secret and subscribe to `payment_link.paid` (or `order.paid`), and read it with `readCallback` (raw body).
  *
  * Contradictions in the docs (spec §Contradictions) and the side this adapter takes:
  * 1. raw body vs the Node sample's re-serialised JSON → the raw body only; a re-serialised body fails;
- * 4. minimum "greater than 100" vs "equal to or greater than 100" vs "at least MYR 1.00" → `minimumAmount` 100 sen,
- *    following the API's own error text; Curlec has the final word;
+ * 4. minimum: OC once said "greater than 100", now "at least 100" like the API's error text → `minimumAmount` 100 sen;
+ *    Curlec has the final word;
  * 5. a link's first state `issued` vs `created` → both read as pending;
  * 6. a Payment Link redirect WITHOUT `razorpay_payment_link_reference_id` (the SDKs disagree: Node signs "undefined",
  *    PHP signs "", Python refuses) → refused. `createPayment` always sets `reference_id`, so a genuine redirect has it;

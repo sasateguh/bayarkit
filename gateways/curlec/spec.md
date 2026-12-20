@@ -184,6 +184,8 @@ Capture: `POST /v1/payments/{id}/capture` with `amount` equal to the authorised 
 1. **Node webhook sample re-serialises the body.** WV L134 calls `validateWebhookSignature(JSON.stringify(webhookBody), …)`, yet the
    same page (L155-159) and WF say "Do not parse or cast the webhook request body". Following the sample breaks verification whenever
    the key order, spacing, unicode escaping or number format differ.
+   *Resolved in the docs (checked 2026-12-20):* every WV sample now passes the raw body as a string, and the Node one reads it
+   with `express.raw()` and warns against parsing it first. The adapter's raw-body rule is unchanged.
 2. **Order reuse.** OC L19-21 says reusing an order ID for a retry "will cause an error". The official WooCommerce plugin **reuses** the
    stored Razorpay order for the same Woo order unless the amount changed (W-M L1188-1199).
 3. **`receipt` uniqueness.** OC L206/L363 say receipt "has to be unique" and acts as an idempotency key. The Woo plugin sends
@@ -191,6 +193,8 @@ Capture: `POST /v1/payments/{id}/capture` with `amount` equal to the authorised 
    Either the duplicate rule is not enforced the way OC describes, or the plugin hits that error. **UNCONFIRMED which.**
 4. **Minimum amount boundary.** OC L283 says sub-units "should always be greater than 100"; OC L285 says "equal to or greater than …
    100"; the error text says "at least MYR 1.00". CK L176 shows a different error string ("Order amount less than minimum amount allowed").
+   *Partly resolved (checked 2026-12-20):* OC now says the sub-unit amount must be at least 100 in both places, matching the
+   error text and the adapter's `minimumAmount` of 100 sen. CK still shows the other error string.
 5. **Payment Link initial state.** PLS L15/L38 say a link starts in `issued` and can be cancelled only in `issued`. PLE L345-352 lists
    `created` (no `issued`) and the PLS table also says "Created".
 6. **Payment Link signature with no `reference_id`.** PLA says no value is returned when `reference_id` was not set. The SDKs then
@@ -206,6 +210,9 @@ Capture: `POST /v1/payments/{id}/capture` with `amount` equal to the authorised 
    which break copy-paste.
 9. **Constant-time compare.** PHP uses `hash_equals` (P-U L57-60) and Python uses `hmac.compare_digest` (Y-U L70-73). Node uses plain
    `===` (N-U L102), so it is not timing-safe.
+   *Resolved in the SDK (checked 2026-12-20):* N-U now compares with `crypto.timingSafeEqual` after a length check, and throws on
+   an empty webhook secret instead of verifying with an empty HMAC key. The adapter already did both (`checkHex` refuses a
+   missing secret; `timingSafeEqualText`).
 10. **Webhook retry window wording.** WB L19 says retries run "for 24 hours after event creation". WF L47 says retries happen
     "24 hours after event creation timestamp" (i.e. starting after 24 h).
 11. **Capture timeout.** CS L42-43 give 3 days as the maximum, but the step example at CS L53 says "For example, 5 days".

@@ -5,8 +5,9 @@
  *
  * What it checks, and where each rule comes from (spec keys in brackets):
  * - auth: `Authorization: Basic base64(key_id:key_secret)`, the scheme spelled exactly `Basic` [D2]. A bad header is
- *   answered 401 `{ error: { code: 'BAD_REQUEST_ERROR', description: 'Authentication failed' } }` (ASSUMED: OC lists
- *   "Authentication failed." under 400, AU says 401; the adapter treats both as "an error is an error");
+ *   answered 401 `{ error: { code: 'BAD_REQUEST_ERROR', description: 'Authentication failed' } }` (OC listed
+ *   "Authentication failed." under 400 until Dec 2026 and now lists 401, as AU does; the adapter treats any error status
+ *   as "an error is an error");
  * - JSON bodies and answers; errors `{ error: { code, description, source, step, reason, metadata, field? } }` [OC, PLC];
  * - `POST /v1/payment_links`: `amount` a JSON integer ≥ 100, `reference_id` ≤ 40 and unique, `callback_method: get`
  *   with `callback_url`, `expire_by` ≥ 15 min ahead, `customer.contact` 8–14 chars, unknown fields refused [PLC];
