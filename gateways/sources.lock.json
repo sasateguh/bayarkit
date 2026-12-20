@@ -313,21 +313,21 @@
   },
   "paypal/currencies": {
     "url": "https://developer.paypal.com/reference/currency-codes.md",
-    "sha256": "eba41ebabfd562f6cd88e361b6bfaa372442952a7a23d2a677c9a9bbea54116b",
-    "chars": 3095,
-    "since": "2026-11-07"
+    "sha256": "f869d4bdd8afe9f4da92252c212c2c30d4a66f8b0af4789156f4a3f40cbe1048",
+    "chars": 2800,
+    "since": "2026-12-20"
   },
   "paypal/idempotency": {
     "url": "https://developer.paypal.com/reference/guidelines/idempotency.md",
-    "sha256": "ef5ad920e8ce53470289b02ad2473b493326d495131c3d8d3c5bb0e3831c428f",
-    "chars": 3820,
-    "since": "2026-11-07"
+    "sha256": "4d5b8c5d39328bdc658adfcf574c3550698759f7131c97dcc36a56a6ae9e91f2",
+    "chars": 3984,
+    "since": "2026-12-20"
   },
   "paypal/orders-guide": {
     "url": "https://developer.paypal.com/whats-an-order.md",
-    "sha256": "5f2076904431605af0bde8e1c0c7bd8e037d2a7bad2d63de2275032a5a47b94a",
+    "sha256": "bf403122bc211ab7762f683da73143f1fe7951f925a945581002e7d685332ac6",
     "chars": 41021,
-    "since": "2026-11-07"
+    "since": "2026-12-20"
   },
   "paypal/orders-openapi": {
     "url": "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/HEAD/openapi/checkout_orders_v2.json",
