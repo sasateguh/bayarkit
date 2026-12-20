@@ -31,6 +31,11 @@
  *   it is left out (email is enough), without one createPayment refuses;
  * - `expiresAt` and `idempotencyKey` have no Billplz equivalent (`due_at` is informational, bills expire after 30 days);
  *   they are ignored. Use `deleteBill` to end a payment window early.
+ *
+ * Docs changes not measured on the sandbox (spec §3, §6): since December 2026 the docs require `callback_url` and
+ * `redirect_url` to be HTTPS on port 443 (otherwise 422, no bill). `callbackUrl` / `returnUrl` are sent as given, so
+ * Billplz's 422 message reaches the caller; the fake does not check the scheme until this is measured. The docs also block
+ * an IP for 5 minutes after 20 consecutive 401s or 10 consecutive 404s within a minute; this adapter never retries.
  */
 import { createHmac } from 'node:crypto'
 import {

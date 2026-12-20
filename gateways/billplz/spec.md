@@ -81,11 +81,17 @@ Source for the whole table: [API]#section-v3-bills-create-a-bill (cross-checked 
   {"id":"8X0Iyzaw","collection_id":"inbmmepb","paid":false,"state":"due","amount":200,"paid_amount":0,
    "due_at":"2015-3-9","email":"...","mobile":null,"name":"Sara","url":"https://www.billplz.com/bills/8X0Iyzaw",
    "reference_1_label":"Reference 1","reference_1":null,"reference_2_label":"Reference 2","reference_2":null,
-   "redirect_url":null,"callback_url":"http://example.com/webhook/","description":"Maecenas eu placerat ante."}
+   "redirect_url":null,"callback_url":"https://example.com/webhook/","description":"Maecenas eu placerat ante."}
   ```
 
   The documented response parameters are only `id` and `url` (the payment page to send the customer to). The rest appears in the examples. [API]#section-v3-bills-create-a-bill
 - Missing or invalid params return **422**. [G:api-error-codes] 422
+- **`callback_url` and `redirect_url` must be HTTPS URLs on port 443** (the docs date this from 20 December 2026). An
+  `http://` URL or another port: the bill is not created and the API answers **422** ("must be a valid HTTPS URL on port
+  443"). Bills created with an `http://` URL before that date still change state when paid, but get no callback and no
+  redirect, so read them with Get a Bill. All doc examples now use `https://`. **UNMEASURED** on the sandbox; the adapter
+  sends both URLs as given and surfaces the 422 message; the fake does not check the scheme or port until the rule is
+  measured. [API]#section-v3-bills-create-a-bill, #section-payment-completion-x-signature-callback-url
 - `name` may come back upper-cased (`"SARA"` in the Get-a-Bill and direct-gateway examples, `"Sara"` in the create example). Don't compare names exactly. [API]#section-v3-bills-get-a-bill vs #section-v3-bills-create-a-bill
 - Skipping the bank selection page (optional): set `reference_1_label="Bank Code"` and `reference_1=<bank code>`, then send the customer to `<url>?auto_submit=true`. An invalid or inactive code falls back to the selection page. [API]#section-direct-payment-gateway-bypass-billplz-bill-page
 
@@ -176,3 +182,8 @@ x_signature = ef5e54a22af0925cba88fab467119742e90262e3646eea1dee3949938daf3a38  
 | Sandbox bill URLs use the sandbox host (`https://www.billplz-sandbox.com/bills/<id>`)                                                                                                                                                                                                                                                                                                                                       | [G:api-quick-start] Step 2 response                                |
 | Any other functional difference between sandbox and production: **UNCONFIRMED** (docs say the sandbox "mirrors the production server")                                                                                                                                                                                                                                                                                      | [API]#section-sandbox-mode                                         |
 | Sandbox rate limits: **UNCONFIRMED** (not documented separately)                                                                                                                                                                                                                                                                                                                                                            | none                                                               |
+
+- **IP block after repeated errors** (separate from the GET rate limit, all endpoints): 20 consecutive **401** responses
+  within one minute, or 10 consecutive **404** responses within one minute, block API requests from that IP for **5
+  minutes**. The docs say not to retry 401/404 automatically. The adapter never retries any request (a 401 message
+  hints at a wrong key or environment). **UNMEASURED.** [API]#section-rate-limit, #section-references-errors

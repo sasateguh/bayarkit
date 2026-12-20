@@ -91,8 +91,8 @@
   },
   "billplz/api-docs": {
     "url": "https://support.billplz.com/api",
-    "sha256": "e584de4c33ccb22b7073c1bd6573738afdb1a6b26292ef94e6b26583a03b44a9",
-    "chars": 123090,
+    "sha256": "f43bd62a6f50e38b16d94ff0e500596a4907dc488ae79b19d613e6981bca3033",
+    "chars": 124422,
     "since": "2026-12-20"
   },
   "billplz/woocommerce-signing": {
