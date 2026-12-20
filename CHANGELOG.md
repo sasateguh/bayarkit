@@ -28,6 +28,11 @@ All notable changes to this project are documented here. The format follows
 - Airwallex (spec and skill only, no adapter): the OpenAPI now lists the `checkout_session.created`, `.cancelled` and
   `.completed` webhook events; the spec said it had none. The Checkout Session endpoints are still absent from the
   OpenAPI, and the PaymentIntent / Payment Link flow, login, hosts and signing are unchanged.
+- HitPay (spec and adapter notes only, no behaviour change): the OpenAPI now marks the per-request `webhook` field
+  deprecated, as the guide already did. `@bayarkit/hitpay` still sends `callbackUrl` as `webhook`, because whether
+  HitPay still delivers that legacy form callback has not been measured; register a Dashboard webhook for
+  `payment_request.completed` as well. The Online Payments guide now signs the raw body with the per-webhook salt, as
+  the adapter always has. `POST /v1/refund` documents an `Idempotency-Key` header; payment requests still have none.
 - Release workflow: npm is pinned to 11.21.2 (was `npm@11`, whose 11.21 dropped the testing `bin` in 0.3.2).
 
 ## [0.3.3] - 2026-11-12

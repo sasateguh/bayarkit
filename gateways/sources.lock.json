@@ -217,15 +217,15 @@
   },
   "hitpay/online-payments-md": {
     "url": "https://docs.hitpayapp.com/apis/guide/online-payments.md",
-    "sha256": "ba8477fbaa403d799450b6b68c91593049445e80b371cca42c1a3c19750e2d36",
-    "chars": 13022,
-    "since": "2026-11-07"
+    "sha256": "fb87e94d26e18c2d36b0ceb9d0ba2b47c043bdfa23eca8afa50bc856b73e8340",
+    "chars": 14996,
+    "since": "2026-12-20"
   },
   "hitpay/openapi": {
     "url": "https://docs.hitpayapp.com/openapi.json",
-    "sha256": "828dfff8aeca81d6417de97974f98d4ce8de0cd7bfda45daf38bcf97b77d5408",
-    "chars": 394330,
-    "since": "2026-12-01"
+    "sha256": "ca9de9e5e853fe9ff3c3db134e9304da3586cdc420b3ce7d495d70bd30e65b1b",
+    "chars": 444779,
+    "since": "2026-12-20"
   },
   "hitpay/php-sdk-client": {
     "url": "https://raw.githubusercontent.com/hit-pay/php-sdk/HEAD/src/Client.php",
@@ -235,9 +235,9 @@
   },
   "hitpay/webhooks-md": {
     "url": "https://docs.hitpayapp.com/apis/guide/events.md",
-    "sha256": "bce43278d09e4a95e0769aeb3978e916b81c72a7ee2d203e2d5a8186c669604f",
-    "chars": 41373,
-    "since": "2026-11-07"
+    "sha256": "8aee9c9911aeb36a5fbe55544c556f01a377b9fade77075b955ac90c4606a997",
+    "chars": 43918,
+    "since": "2026-12-20"
   },
   "ipay88/hmac-sha512-js": {
     "url": "https://payment.ipay88.com.my/epayment/Security/hmac-sha512.js",

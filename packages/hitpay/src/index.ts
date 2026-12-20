@@ -14,9 +14,9 @@
  *   with more than two decimals reads as NaN (so confirmPayment reports a mismatch) instead of being rounded;
  * - TWO callback schemes, verified as separate paths with separate salts (contradiction 1 in the spec):
  *   1. the event webhook registered in the Dashboard (or `POST /v1/webhook-events`): JSON body, `Hitpay-Signature`
- *      header = hex HMAC-SHA256(per-webhook salt, the RAW body bytes). The Online Payments guide's Express sample signs
- *      `JSON.stringify(req.body)` instead (contradiction 3); that can fail on genuine webhooks, so only the raw body is
- *      ever verified: use `readCallback(request)`, never a parsed-and-re-serialised body;
+ *      header = hex HMAC-SHA256(per-webhook salt, the RAW body bytes). The Online Payments guide's Express sample signed
+ *      `JSON.stringify(req.body)` until December 2026 (contradiction 3, now fixed there); that can fail on genuine
+ *      webhooks, so only the raw body is ever verified: use `readCallback(request)`, never a re-serialised body;
  *   2. the legacy per-request `webhook` form POST: `hmac` field = hex HMAC-SHA256(API-key salt, every posted field
  *      except `hmac`, sorted by key, `key+value` concatenated with no separator, empty values included).
  *   When a `Hitpay-Signature` header is present only path 1 is tried (no fall-back to the other salt).
@@ -28,9 +28,10 @@
  * - create body encoding: the guide and the PHP SDK send `application/x-www-form-urlencoded`, the OpenAPI declares JSON
  *   (contradiction 4). This adapter sends form-encoded, like the official SDK, and always sends `amount` (the guide
  *   calls it mandatory; the OpenAPI optional);
- * - the per-request `webhook` parameter is called deprecated in the guide but not in the OpenAPI, and the official
- *   WooCommerce plugin still uses it (contradiction 2): `callbackUrl` is sent as `webhook`, so the legacy form
- *   callback reaches it. Register a Dashboard event webhook too (or instead); both verify;
+ * - the per-request `webhook` parameter is deprecated in the guide and, since December 2026, in the OpenAPI too ("Do
+ *   not send"); the official WooCommerce plugin still uses it (contradiction 2). Whether HitPay still delivers the
+ *   legacy form callback is unmeasured, so `callbackUrl` is still sent as `webhook` and that callback still verifies.
+ *   Register a Dashboard event webhook for `payment_request.completed` as well; both verify;
  * - `send_sms` is documented "default false" but its schema says `default: 'true'` (contradiction 10): `send_sms` and
  *   `send_email` are always sent as `"false"`;
  * - `expiresAt` becomes `expires_after: "<n> mins"` (unit spelling from the field description; the OpenAPI example says
