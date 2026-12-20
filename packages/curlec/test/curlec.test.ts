@@ -329,8 +329,10 @@ describe('curlec: orders, links and callbacks', () => {
   it('checks expire_by locally: at least 15 minutes ahead', async () => {
     const at = (s: number) => new Date(Date.now() + s * 1000)
     await expect(gw.createPayment(sampleInput({ expiresAt: at(10 * 60) }))).rejects.toThrow(/15 minutes/)
-    const ok = await gw.createPayment(sampleInput({ expiresAt: at(3600) }))
-    expect(fake.entity(ok.id)?.expire_by).toBe(Math.floor(at(3600).getTime() / 1000))
+    // One instant for both sides: two `at(3600)` calls straddle a second boundary on a busy host.
+    const expiresAt = at(3600)
+    const ok = await gw.createPayment(sampleInput({ expiresAt }))
+    expect(fake.entity(ok.id)?.expire_by).toBe(Math.floor(expiresAt.getTime() / 1000))
   })
 
   it("reports the ORDER's state: an opened link (order attempted) is pending, a paid order is paid", async () => {
