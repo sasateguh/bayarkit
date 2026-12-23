@@ -38,6 +38,11 @@ All notable changes to this project are documented here. The format follows
   HitPay still delivers that legacy form callback has not been measured; register a Dashboard webhook for
   `payment_request.completed` as well. The Online Payments guide now signs the raw body with the per-webhook salt, as
   the adapter always has. `POST /v1/refund` documents an `Idempotency-Key` header; payment requests still have none.
+- HitPay (spec and adapter notes only, no behaviour change): the Webhooks guide now shows a payment-request object for
+  `payment_request.completed` and lists `payment_request` as a `Hitpay-Event-Object`, as the Online Payments guide
+  already did, and the OpenAPI lists `payment_request.completed` among the webhook event types. `@bayarkit/hitpay`
+  still relies on neither header and looks the verified `id` up with `confirmPayment`. `fees_currency` appears in
+  webhook examples only, so `fee` stays `null`.
 - Curlec (spec and adapter notes only, no behaviour change): the webhook guide's samples now pass the raw body, the
   Node SDK now compares signatures in constant time and refuses an empty webhook secret, and the Orders API now gives
   the minimum as "at least" 100 sen and lists 401 for failed authentication. `@bayarkit/curlec` already did all of

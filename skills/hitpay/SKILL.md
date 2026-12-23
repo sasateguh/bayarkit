@@ -45,8 +45,8 @@ The full contract with a source for every fact: `gateways/hitpay/spec.md` in the
 
 ## Official sources
 
-- [HitPay API OpenAPI 3.1 spec](https://docs.hitpayapp.com/openapi.json) (fingerprint `ca9de9e5e853`, unchanged since 2026-12-20)
-- [Webhooks (event webhooks + validation, Markdown export)](https://docs.hitpayapp.com/apis/guide/events.md) (fingerprint `8aee9c9911ae`, unchanged since 2026-12-20)
+- [HitPay API OpenAPI 3.1 spec](https://docs.hitpayapp.com/openapi.json) (fingerprint `1a55ed6f89fe`, unchanged since 2026-12-23)
+- [Webhooks (event webhooks + validation, Markdown export)](https://docs.hitpayapp.com/apis/guide/events.md) (fingerprint `dc38044964f2`, unchanged since 2026-12-23)
 - [Online Payments guide (Markdown export)](https://docs.hitpayapp.com/apis/guide/online-payments.md) (fingerprint `fb87e94d26e1`, unchanged since 2026-12-20)
 - [Official PHP SDK Client.php (v1 hmac generateSignatureArray)](https://raw.githubusercontent.com/hit-pay/php-sdk/HEAD/src/Client.php) (fingerprint `40c8014f3d29`, unchanged since 2026-10-23)
 

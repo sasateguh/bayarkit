@@ -91,9 +91,9 @@
   },
   "billplz/api-docs": {
     "url": "https://support.billplz.com/api",
-    "sha256": "f43bd62a6f50e38b16d94ff0e500596a4907dc488ae79b19d613e6981bca3033",
-    "chars": 124422,
-    "since": "2026-12-20"
+    "sha256": "1aab42d1999645def3b4fc48f2f2278aa499a6be92406d2793d460f618d967b3",
+    "chars": 124656,
+    "since": "2026-12-23"
   },
   "billplz/woocommerce-signing": {
     "url": "https://raw.githubusercontent.com/Billplz/Billplz-for-WooCommerce/HEAD/includes/helpers/billplz_wpconnect.php",
@@ -115,9 +115,9 @@
   },
   "curlec/checkout-integration-steps": {
     "url": "https://curlec.com/docs/payments/payment-gateway/web-integration/standard/integration-steps.md",
-    "sha256": "9a73f37d27457e72d3f50a08d300fa5b730bf001baff1e992f6996a454d8ce73",
-    "chars": 36450,
-    "since": "2026-12-20"
+    "sha256": "7dc7adc95c88096ff29c8a221babcc82a83d87983624652aca6c435977d655c0",
+    "chars": 37279,
+    "since": "2026-12-23"
   },
   "curlec/node-sdk-utils": {
     "url": "https://raw.githubusercontent.com/razorpay/razorpay-node/HEAD/lib/utils/razorpay-utils.js",
@@ -127,15 +127,15 @@
   },
   "curlec/orders-create": {
     "url": "https://curlec.com/docs/api/orders/create.md",
-    "sha256": "b32055008fa9b58d5db85859a7714b1307798bef559c86d2a4aee7d50bdb70c1",
-    "chars": 12585,
-    "since": "2026-12-20"
+    "sha256": "b37032dd1e42ee5d820dd8d33c69661abc588ece1ab60210c15f91af00d8a3ce",
+    "chars": 12612,
+    "since": "2026-12-23"
   },
   "curlec/webhooks-validate": {
     "url": "https://curlec.com/docs/webhooks/validate-test.md",
-    "sha256": "9ad673d8b959fd1ca831bd3f9613f82fbaf229105ffccf74f8119e4efb1a7c7b",
-    "chars": 7724,
-    "since": "2026-12-20"
+    "sha256": "6dad0be32d6080d8af3330ea72633b1b543f16405a3f01bc486f015ff1a278aa",
+    "chars": 7797,
+    "since": "2026-12-23"
   },
   "eghl/eghl-hash-lib": {
     "url": "https://bitbucket.org/eghl/eghl_hash/raw/HEAD/eGHL_HASH.php",
@@ -223,9 +223,9 @@
   },
   "hitpay/openapi": {
     "url": "https://docs.hitpayapp.com/openapi.json",
-    "sha256": "ca9de9e5e853fe9ff3c3db134e9304da3586cdc420b3ce7d495d70bd30e65b1b",
-    "chars": 444779,
-    "since": "2026-12-20"
+    "sha256": "1a55ed6f89fe9d06f9df2d44372b5d3579dc87aef25d4c0cc79cb488c8812518",
+    "chars": 445681,
+    "since": "2026-12-23"
   },
   "hitpay/php-sdk-client": {
     "url": "https://raw.githubusercontent.com/hit-pay/php-sdk/HEAD/src/Client.php",
@@ -235,9 +235,9 @@
   },
   "hitpay/webhooks-md": {
     "url": "https://docs.hitpayapp.com/apis/guide/events.md",
-    "sha256": "8aee9c9911aeb36a5fbe55544c556f01a377b9fade77075b955ac90c4606a997",
-    "chars": 43918,
-    "since": "2026-12-20"
+    "sha256": "dc38044964f29995be76704529bb299688543af59270b354c778ce19ac1fc7dd",
+    "chars": 45240,
+    "since": "2026-12-23"
   },
   "ipay88/hmac-sha512-js": {
     "url": "https://payment.ipay88.com.my/epayment/Security/hmac-sha512.js",

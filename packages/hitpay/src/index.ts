@@ -41,14 +41,16 @@
  * - status mapping of a payment request: `completed` → paid, `pending` → pending, `failed` → failed, `expired` →
  *   expired, `canceled` and `inactive` → cancelled, anything else → unknown. Only `completed` is ever paid. The same
  *   mapping reads the claimed status of both callback schemes (legacy statuses seen: completed, failed, pending);
- * - event webhook payloads disagree in the docs (a payment-request object with `status: completed` vs payout- or
- *   charge-shaped examples; contradictions 5–7), and so do the `Hitpay-Event-Type` / `Hitpay-Event-Object` header
- *   values. The adapter relies on neither header: a verified body must carry a UUID `id`, which is then looked up as a
- *   payment request by confirmPayment. A charge- or payout-shaped event therefore ends as `gateway_error` (404), never
- *   as paid;
+ * - event webhook payloads disagreed in the docs (a payment-request object with `status: completed` vs payout- or
+ *   charge-shaped examples; contradictions 5–7), and so did the `Hitpay-Event-Type` / `Hitpay-Event-Object` header
+ *   values. Since late December 2026 the Webhooks guide shows a payment-request object for `payment_request.completed`
+ *   and lists `payment_request` as an Event-Object; the recurring guide still labels a charge that way. The adapter
+ *   relies on neither header: a verified body must carry a UUID `id`, which is then looked up as a payment request by
+ *   confirmPayment. A charge- or payout-shaped event therefore ends as `gateway_error` (404), never as paid;
  * - paid time: there is no `paid_at`, and `created_at` / `updated_at` carry no offset (timezone UNCONFIRMED), so
  *   `paidAt` is left out;
- * - fees: `payments[].fees` is a string whose currency is not documented, so `fee` is `null`;
+ * - fees: `payments[].fees` is a string whose currency is not in the OpenAPI schema (`fees_currency` appears in
+ *   webhook examples only), so `fee` is `null`;
  * - webhook retry schedule and the expected response code are UNCONFIRMED: answer 200 quickly and make "mark paid"
  *   idempotent. Webhook source IPs (production 3.1.13.32, 52.77.254.34; sandbox 54.179.156.147) are not checked here;
  * - error messages quote HitPay's `message` / `errors` only, with any occurrence of the API key or a salt masked.
